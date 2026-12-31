@@ -842,6 +842,7 @@
     let lastCountdownSec = null;
     let lastChimeIndex = -1;
     let celebrationTriggered = false;
+    let musicAutoStarted = false;
 
     let audioCtx = null;
     let reverbNode = null;
@@ -1240,6 +1241,7 @@
       lastCountdownSec = null;
       lastChimeIndex = -1;
       celebrationTriggered = false;
+      musicAutoStarted = false;
       document.getElementById("cinema-grapes-svg").classList.remove("hidden");
       document.getElementById("cinema-badge").classList.remove("hidden");
       for (let i = 0; i < 12; i++) {
@@ -1360,6 +1362,14 @@
         document.getElementById("midnight-eta").textContent = `${formatDuration(diffMs)} until ${newYearNum}`;
       } else if (diffMs > 0) {
         enterCinema();
+        if (!musicAutoStarted) {
+          musicAutoStarted = true;
+          if (bgMusic.paused) {
+            bgMusic.play().then(() => {
+              document.getElementById("music-toggle-btn").textContent = "Pause Music";
+            }).catch(() => {});
+          }
+        }
         grapesSvg.classList.remove("hidden");
         badge.classList.remove("hidden");
         countView.classList.remove("hidden");
